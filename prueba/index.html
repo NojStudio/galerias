@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><script>if(location.hostname==="nojstudio.github.io"){location.replace("https://fotos.nojstudio.mx"+location.pathname.replace(/^\/galerias/,"")+location.search+location.hash)}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -95,6 +95,15 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .barra{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:600px;z-index:25;padding:24px 12px calc(14px + var(--safe-b));background:linear-gradient(transparent,#000 40%);display:flex;gap:8px}
 .barra .b{flex:1;height:46px;border-radius:10px;font-size:14px}
 
+.promo{margin:28px 12px 0;padding:26px 20px;border:1px solid #262626;border-radius:18px;background:#0e0e0e;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.promo-mark{width:48px;height:48px;border-radius:13px;background:#6fbdaa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.promo-mark svg{width:30px;height:30px}
+.promo h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.promo p{color:var(--fg2);font-size:14px;max-width:320px}
+.promo-b{display:flex;gap:8px;width:100%;max-width:360px;margin-top:8px}
+.promo-b .b{flex:1;height:40px;padding:0 12px}
+.promo-ig{margin-top:6px;font-size:13.5px;color:var(--fg2);text-decoration:underline;text-underline-offset:3px}
+.vacio a.b{display:flex}
 .pie{padding:34px 16px 10px;text-align:center;color:var(--fg3);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pie .noj{display:flex;align-items:center;gap:7px;color:var(--fg2);font-weight:600;font-size:12.5px}
 .pie .noj svg{width:16px;height:16px}
@@ -179,7 +188,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <b id="bioNombre">Evento</b><br>
       <span class="cat" id="bioFecha"></span><br>
       <span id="bioTxt">Tómate una selfie y encuentra todas las fotos donde sales.</span><br>
-      📸 <a id="bioIg" target="_blank" rel="noopener">@nojstudiomx</a>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><a id="bioIg" target="_blank" rel="noopener">nojstudio.mx</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-2px;margin:0 4px 0 12px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><a id="bioInsta" target="_blank" rel="noopener">@nojstudiomx</a>
     </div>
     <div class="botones">
       <button class="b pri" id="btnSelfie"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V6a2 2 0 012-2h2M17 4h2a2 2 0 012 2v2M21 16v2a2 2 0 01-2 2h-2M7 20H5a2 2 0 01-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M7.5 17c1-1.8 2.7-2.7 4.5-2.7s3.5.9 4.5 2.7"/></svg>Encontrarme</button>
@@ -235,6 +244,17 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       </div>
     </section>
 
+    <section class="promo">
+      <span class="promo-mark"><svg viewBox="0 0 100 100"><g stroke="#0a0a0a" stroke-width="7" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="6.5" fill="#6fbdaa"/><circle cx="50" cy="50" r="3.8" fill="#0a0a0a"/></svg></span>
+      <h3>Estas fotos las hizo No'j Studio</h3>
+      <p>Foto, video, dron y activaciones para eventos y marcas en Ciudad de México.</p>
+      <div class="promo-b">
+        <a class="b pri" id="promoSitio" target="_blank" rel="noopener">Conoce No'j Studio</a>
+        <a class="b" id="promoEventos" target="_blank" rel="noopener">Ver eventos</a>
+      </div>
+      <a class="promo-ig" id="promoInsta" target="_blank" rel="noopener">Síguenos en Instagram</a>
+    </section>
+
     <footer class="pie">
       <a class="noj" id="pieNoj" target="_blank" rel="noopener"><svg viewBox="0 0 100 100"><g stroke="#a8a8a8" stroke-width="7" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g></svg>Fotografía por No'j Studio</a>
       <span>Fotos para uso personal · Tu selfie no se sube ni se guarda</span>
@@ -284,9 +304,18 @@ $('avIn').innerHTML = avatarHTML;
 $('bioNombre').textContent = [C.cliente, C.evento].filter(Boolean).join(' · ');
 $('bioFecha').textContent = [C.fecha, C.lugar].filter(Boolean).join(' · ');
 if (C.bio) $('bioTxt').textContent = C.bio;
-$('bioIg').textContent = '@' + IG; $('bioIg').href = `https://instagram.com/${IG}`;
-$('dIg').href = $('pieNoj').href = `https://instagram.com/${IG}`;
-$('lnkNoj').href = C.sitio || `https://instagram.com/${IG}`;
+$('bioIg').textContent = 'nojstudio.mx';
+const CAMP = encodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || 'galeria');
+const SITIO = (C.sitio || 'https://nojstudio.mx/').replace(/\/$/, '');
+const web = (ruta, de) => `${SITIO}${ruta}?utm_source=galeria&utm_medium=qr&utm_campaign=${CAMP}&utm_content=${de}`;
+$('lnkNoj').href = web('/', 'logo');
+$('dIg').href = web('/', 'destacada');
+$('pieNoj').href = web('/', 'pie');
+$('bioIg').href = web('/', 'bio');
+$('bioInsta').href = `https://instagram.com/${IG}`; $('bioInsta').textContent = '@' + IG;
+$('promoInsta').href = `https://instagram.com/${IG}`; $('promoInsta').textContent = 'Síguenos en Instagram @' + IG;
+$('promoSitio').href = web('/', 'tarjeta');
+$('promoEventos').href = web('/eventos', 'tarjeta');
 $('dWa').href = `https://wa.me/${C.whatsapp || ''}?text=${encodeURIComponent(`Hola No'j, vi la galería de ${C.evento || 'un evento'} y quiero cotizar cobertura para mi evento.`)}`;
 if (C.disponibleDesde) $('esperaTxt').textContent = `Estamos editando las fotos. Vuelve a este mismo link a partir del ${C.disponibleDesde} y encuéntrate con una selfie.`;
 const miniHTML = () => `<span class="mini"><span>${C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : (C.avatarTexto || '')}</span></span>`;
@@ -432,7 +461,7 @@ function post(f, k) {
       <span class="esp"></span>
       <button class="guardar" aria-label="Guardar foto">${ICO.down}Guardar</button>
     </div>
-    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · 📸 <a href="https://instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></div>
+    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="${web('/', 'publicacion')}" target="_blank" rel="noopener">nojstudio.mx</a></div>
     <div class="fecha">${C.fecha || ''}</div>`;
   const like = el.querySelector('.corazon');
   const toggle = (forzar) => { const on = forzar ?? !likes.has(f.f); on ? likes.add(f.f) : likes.delete(f.f); like.classList.toggle('on', on); };
@@ -442,7 +471,7 @@ function post(f, k) {
     const t = Date.now(); if (t - ultimo < 320) { toggle(true); const p = el.querySelector('.pop'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); } ultimo = t;
   });
   el.querySelector('.guardar').onclick = () => guardar([f]);
-  el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} 📸 @${IG}`);
+  el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · Fotografía por No'j Studio · nojstudio.mx`);
   return el;
 }
 function abrirFeed(col, k) {

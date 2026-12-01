@@ -15,7 +15,7 @@ window.GALERIA = {
   // No'j
   instagram: "nojstudiomx",
   whatsapp: "525574582059",
-  sitio: "https://nojstudio.github.io/nojstudio/",
+  sitio: "https://nojstudio.mx/",
 
   // Descargas
   prefijoArchivo: "prueba-noj",

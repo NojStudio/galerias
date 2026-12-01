@@ -4,18 +4,18 @@ window.GALERIA = {
   cliente: "Casa 1916",                      // aparece como "Casa 1916 × No'j Studio"
   usuario: "casa1916",                        // nombre de usuario arriba (estilo Instagram)
   avatarTexto: "1916",                       // texto del círculo si no hay logo
-  logoCliente: "",                           // opcional: "assets/logo-cliente.png" (PNG/SVG claro, fondo transparente)
+  logoCliente: "assets/logo-cliente.png",                           // opcional: "assets/logo-cliente.png" (PNG/SVG claro, fondo transparente)
   fecha: "1 de diciembre de 2026",
   lugar: "",                                 // opcional
   disponibleDesde: "2 de diciembre",         // se muestra mientras no hay fotos publicadas
   hashtag: "",                               // opcional: "#NochedeCasino"
-  acento: "#c8b89a",                         // color principal (dorado casino). Verde No'j: "#6fbdaa"
-  acento2: "#a3262a",                        // segundo color del aro (rojo casino)
+  acento: "#d9dce1",                         // color principal (plateado Casa 1916). Verde No'j: "#6fbdaa"
+  acento2: "#7d828a",                        // segundo color del aro (gris acero)
 
   // No'j
   instagram: "nojstudiomx",
   whatsapp: "525574582059",
-  sitio: "https://nojstudio.github.io/nojstudio/",
+  sitio: "https://nojstudio.mx/",
 
   // Descargas
   prefijoArchivo: "casa1916-noche-de-casino",
