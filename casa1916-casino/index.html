@@ -427,17 +427,29 @@ function precargar(f) {
   if (!blobs.has(f.f)) blobs.set(f.f, fetch(url(f)).then(r => r.blob()).then(b => new File([b], nombre(f), { type: 'image/jpeg' })).catch(e => { blobs.delete(f.f); throw e; }));
   return blobs.get(f.f);
 }
+// Compartir: abre el menú del celular (Instagram, WhatsApp, Guardar imagen…)
 async function guardar(fs, texto) {
   const archivos = await Promise.all(fs.map(precargar));
   if (esMovil && navigator.canShare && navigator.canShare({ files: archivos })) {
     try { await navigator.share(texto ? { files: archivos, text: texto } : { files: archivos }); gracias(); return; }
-    catch (e) { if (e.name === 'AbortError') return; if (e.name === 'NotAllowedError') { toast('Listo: toca otra vez para guardar.'); return; } }
+    catch (e) { if (e.name === 'AbortError') return; if (e.name === 'NotAllowedError') { toast('Listo: toca otra vez para compartir.'); return; } }
   }
+  await bajar(archivos);
+}
+// Guardar: descarga directa, sin menú de compartir
+async function bajar(archivos) {
   for (const a of archivos) {
-    const l = document.createElement('a'); l.href = URL.createObjectURL(a); l.download = a.name;
-    document.body.append(l); l.click(); l.remove(); await new Promise(r => setTimeout(r, 350));
+    const u = URL.createObjectURL(a);
+    const l = document.createElement('a'); l.href = u; l.download = a.name; l.rel = 'noopener';
+    document.body.append(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 8000);
+    await new Promise(r => setTimeout(r, 450));
   }
   gracias();
+}
+async function descargar(fs) {
+  toast(fs.length > 1 ? `Descargando ${fs.length} fotos…` : 'Descargando…', 2500);
+  await bajar(await Promise.all(fs.map(precargar)));
 }
 const CAPTION = `${C.evento || ''}${C.igCliente ? ' · @' + C.igCliente : ''} · Fotos por @${IG}`.trim();
 const gracias = () => toast(C.igCliente ? `Si la subes, etiqueta a @${C.igCliente} y a @${IG}` : `Si la subes, etiqueta a @${IG}`, 4200);
@@ -447,7 +459,7 @@ async function compartirIG(fs) {
   catch (e) { toast(etq + 'Elige Instagram para publicar tu foto.', 4000); }
   await guardar(fs, CAPTION);
 }
-$('btnGuardarTodas').onclick = () => guardar(MIAS);
+$('btnGuardarTodas').onclick = () => descargar(MIAS);
 $('btnCompartirMias').onclick = () => compartirIG(MIAS.slice(0, 10));
 async function compartirGaleria() {
   const d = { title: document.title, text: `Fotos de ${C.evento || 'el evento'} · encuéntrate con una selfie`, url: location.href.split('#')[0] };
@@ -486,7 +498,7 @@ function post(f, k) {
   el.querySelector('.post-img').addEventListener('click', () => {
     const t = Date.now(); if (t - ultimo < 320) { toggle(true); const p = el.querySelector('.pop'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); } ultimo = t;
   });
-  el.querySelector('.guardar').onclick = () => guardar([f]);
+  el.querySelector('.guardar').onclick = () => descargar([f]);
   el.querySelector('.compartir-ig').onclick = () => compartirIG([f]);
   el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · Fotografía por No'j Studio · nojstudio.mx`);
   return el;
