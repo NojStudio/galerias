@@ -12,6 +12,8 @@ window.GALERIA = {
   acento: "#0095f6",                         // azul Instagram
   acento2: "#d62976",                        // rosa Instagram (aro)
 
+  igCliente: "casa1916.clubamerica",       // Instagram del cliente (para etiquetar al compartir)
+
   // No'j
   instagram: "nojstudiomx",
   whatsapp: "525574582059",

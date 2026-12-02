@@ -308,7 +308,7 @@ $('usuario').textContent = USR;
 $('feedUser').textContent = USR;
 const avatarHTML = C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : `<span class="av-txt">${C.avatarTexto || (C.cliente || 'E').slice(0, 2).toUpperCase()}</span>`;
 $('avIn').innerHTML = avatarHTML;
-$('bioNombre').textContent = [C.cliente, C.evento].filter(Boolean).join(' · ');
+$('bioNombre').textContent = C.evento || C.cliente || '';
 $('bioFecha').textContent = [C.fecha, C.lugar].filter(Boolean).join(' · ');
 if (C.bio) $('bioTxt').textContent = C.bio;
 $('bioIg').textContent = 'nojstudio.mx';
@@ -439,11 +439,12 @@ async function guardar(fs, texto) {
   }
   gracias();
 }
-const CAPTION = `${C.evento || ''}${C.cliente ? ' · @' + (C.usuario || C.cliente) : ''} · Fotos por @${IG}`.trim();
-const gracias = () => toast(`Si la subes, etiqueta a @${IG}`, 3800);
+const CAPTION = `${C.evento || ''}${C.igCliente ? ' · @' + C.igCliente : ''} · Fotos por @${IG}`.trim();
+const gracias = () => toast(C.igCliente ? `Si la subes, etiqueta a @${C.igCliente} y a @${IG}` : `Si la subes, etiqueta a @${IG}`, 4200);
 async function compartirIG(fs) {
-  try { await navigator.clipboard.writeText(CAPTION); toast('Texto copiado. Elige Instagram y pégalo al publicar.', 4200); }
-  catch (e) { toast('Elige Instagram para publicar tu foto.', 3600); }
+  const etq = C.igCliente ? `Etiqueta a @${C.igCliente}. ` : '';
+  try { await navigator.clipboard.writeText(CAPTION); toast(etq + 'Texto copiado: pégalo al publicar.', 4600); }
+  catch (e) { toast(etq + 'Elige Instagram para publicar tu foto.', 4000); }
   await guardar(fs, CAPTION);
 }
 $('btnGuardarTodas').onclick = () => guardar(MIAS);
@@ -476,7 +477,7 @@ function post(f, k) {
       <button class="compartir-ig" aria-label="Compartir en Instagram">${ICO.ig}Compartir</button>
       <button class="guardar" aria-label="Guardar foto">${ICO.down}Guardar</button>
     </div>
-    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="${web('/', 'publicacion')}" target="_blank" rel="noopener">nojstudio.mx</a></div>
+    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="https://instagram.com/${C.igCliente || IG}" target="_blank" rel="noopener">@${C.igCliente || IG}</a></div>
     <div class="fecha">${C.fecha || ''}</div>`;
   const like = el.querySelector('.corazon');
   const toggle = (forzar) => { const on = forzar ?? !likes.has(f.f); on ? likes.add(f.f) : likes.delete(f.f); like.classList.toggle('on', on); };
