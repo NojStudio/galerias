@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* Medición anónima (Google Analytics 4). Se activa solo si config.js trae "ga". */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function ev(n, p) { if (window.GA_ON) gtag('event', n, p || {}); }
+addEventListener('DOMContentLoaded', function () {
+  var id = (window.GALERIA || {}).ga;
+  if (!id) return;
+  window.GA_ON = true;
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', id, { anonymize_ip: true, evento_galeria: (window.GALERIA || {}).evento || '' });
+});
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -319,6 +336,7 @@ $('bioIg').href = web('/', 'bio');
 $('bioInsta').href = `https://instagram.com/${IG}`; $('bioInsta').textContent = '@' + IG;
 $('promoInsta').href = `https://instagram.com/${IG}`; $('promoInsta').textContent = 'Síguenos en Instagram @' + IG;
 $('promoSitio').href = web('/', 'tarjeta');
+[['lnkNoj','logo'],['dIg','destacada'],['pieNoj','pie'],['promoSitio','tarjeta'],['bioIg','bio'],['bioInsta','instagram'],['promoInsta','instagram']].forEach(function (p) { var e = $(p[0]); if (e) e.addEventListener('click', function () { ev('click_noj', { lugar: p[1] }); }); });
 if (C.disponibleDesde) $('esperaTxt').textContent = `Estamos editando las fotos. Vuelve a este mismo link a partir del ${C.disponibleDesde} y encuéntrate con una selfie.`;
 const miniHTML = () => `<span class="mini"><span>${C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : (C.avatarTexto || '')}</span></span>`;
 
@@ -371,12 +389,13 @@ $('tabTu').onclick = () => verTab('tu');
 const selfie = () => $('inSelfie').click();
 ['btnSelfie', 'btnSelfie2', 'btnSelfie3', 'btnOtra', 'avatar', 'dSelfie'].forEach(id => $(id).onclick = selfie);
 $('dSubir').onclick = () => $('inSubir').click();
-$('dPriv').onclick = () => toast('Tu selfie se analiza en tu teléfono. No se sube ni se guarda en ningún lado.', 5000);
+$('dPriv').onclick = () => { ev('ver_privacidad'); toast('Tu selfie se analiza en tu teléfono: no se sube ni se guarda. Solo medimos de forma anónima cuánta gente usa la galería.', 6000); };
 $('inSelfie').onchange = e => buscar(e.target.files[0], e.target);
 $('inSubir').onchange = e => buscar(e.target.files[0], e.target);
 
 async function buscar(archivo, input) {
   if (!archivo) return; input.value = '';
+  ev('selfie_inicio');
   const sc = $('scan'); sc.hidden = false; document.body.style.overflow = 'hidden';
   $('scanImg').src = URL.createObjectURL(archivo);
   const txt = t => $('scanTxt').textContent = t;
@@ -414,6 +433,7 @@ function mostrar(mias, posibles) {
   mias.slice(0, 12).forEach(precargar);
   verTab('tu');
   window.scrollTo({ top: $('pTu').offsetTop - 110, behavior: 'smooth' });
+  ev(mias.length ? 'selfie_encontrado' : 'selfie_sin_resultado', { fotos: mias.length, posibles: pos.length });
   if (mias.length) toast(mias.length === 1 ? '¡Te encontramos en 1 foto!' : `¡Te encontramos en ${mias.length} fotos!`, 2600);
 }
 
@@ -444,12 +464,14 @@ async function bajar(archivos) {
   gracias();
 }
 async function descargar(fs) {
+  ev(fs.length > 1 ? 'descargar_todas' : 'descargar_foto', { fotos: fs.length });
   toast(fs.length > 1 ? `Descargando ${fs.length} fotos…` : 'Descargando…', 2500);
   await bajar(await Promise.all(fs.map(precargar)));
 }
 const CAPTION = `${C.evento || ''}${C.igCliente ? ' · @' + C.igCliente : ''} · Fotos por @${IG}`.trim();
 const gracias = () => toast(C.igCliente ? `Si la subes, etiqueta a @${C.igCliente} y a @${IG}` : `Si la subes, etiqueta a @${IG}`, 4200);
 async function compartirIG(fs) {
+  ev(fs.length > 1 ? 'compartir_varias' : 'compartir_foto', { fotos: fs.length });
   const etq = C.igCliente ? `Etiqueta a @${C.igCliente}. ` : '';
   try { await navigator.clipboard.writeText(CAPTION); toast(etq + 'Texto copiado: pégalo al publicar.', 4600); }
   catch (e) { toast(etq + 'Elige Instagram para publicar tu foto.', 4000); }
@@ -458,6 +480,7 @@ async function compartirIG(fs) {
 $('btnGuardarTodas').onclick = () => descargar(MIAS);
 $('btnCompartirMias').onclick = () => compartirIG(MIAS.slice(0, 10));
 async function compartirGaleria() {
+  ev('compartir_galeria');
   const d = { title: document.title, text: `Fotos de ${C.evento || 'el evento'} · encuéntrate con una selfie`, url: location.href.split('#')[0] };
   if (navigator.share) { try { await navigator.share(d); } catch (e) {} }
   else { try { await navigator.clipboard.writeText(d.url); toast('Link copiado'); } catch (e) { toast(d.url, 5000); } }
