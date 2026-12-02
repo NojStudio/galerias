@@ -9,8 +9,8 @@ window.GALERIA = {
   lugar: "",                                 // opcional
   disponibleDesde: "2 de diciembre",         // se muestra mientras no hay fotos publicadas
   hashtag: "",                               // opcional: "#NochedeCasino"
-  acento: "#d9dce1",                         // color principal (plateado Casa 1916). Verde No'j: "#6fbdaa"
-  acento2: "#7d828a",                        // segundo color del aro (gris acero)
+  acento: "#0095f6",                         // azul Instagram
+  acento2: "#d62976",                        // rosa Instagram (aro)
 
   // No'j
   instagram: "nojstudiomx",
