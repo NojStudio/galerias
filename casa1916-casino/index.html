@@ -97,7 +97,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 /* barra inferior */
 .barra{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:600px;z-index:25;padding:24px 12px calc(14px + var(--safe-b));background:linear-gradient(transparent,#000 40%);display:flex;gap:8px}
+.barra{display:flex;gap:8px}
 .barra .b{flex:1;height:46px;border-radius:10px;font-size:14px}
+.barra .b.ig{flex:0 0 42%;background:linear-gradient(95deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
 
 .promo{margin:28px 12px 0;padding:26px 20px;border:1px solid #262626;border-radius:18px;background:#0e0e0e;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .promo-mark{width:48px;height:48px;border-radius:13px;background:#6fbdaa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
@@ -146,6 +148,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .acc .esp{flex:1}
 .acc .guardar{width:auto;height:34px;padding:0 14px;border-radius:8px;background:var(--btn);font-weight:600;font-size:13px;gap:6px;margin-right:6px}
 .acc .guardar svg{width:17px;height:17px;stroke-width:2.2}
+.acc .compartir-ig{width:auto;height:34px;padding:0 14px;border-radius:8px;background:linear-gradient(95deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff;font-weight:600;font-size:13px;gap:6px;margin-right:6px}
+.acc .compartir-ig svg{width:17px;height:17px;stroke-width:2.2}
 .corazon.on{color:#ff3040}
 .corazon.on svg{fill:#ff3040;stroke:#ff3040}
 .cap{padding:4px 12px 0;font-size:13.5px}
@@ -254,7 +258,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <p>Foto, video, dron y activaciones para eventos y marcas en Ciudad de México.</p>
       <div class="promo-b">
         <a class="b pri" id="promoSitio" target="_blank" rel="noopener">Conoce No'j Studio</a>
-        <a class="b" id="promoEventos" target="_blank" rel="noopener">Ver eventos</a>
       </div>
       <a class="promo-ig" id="promoInsta" target="_blank" rel="noopener">Síguenos en Instagram</a>
     </section>
@@ -265,7 +268,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     </footer>
   </main>
 
-  <div class="barra" id="barra" hidden><button class="b pri" id="btnGuardarTodas"></button></div>
+  <div class="barra" id="barra" hidden><button class="b ig" id="btnCompartirMias">Compartir</button><button class="b pri" id="btnGuardarTodas"></button></div>
 </div>
 
 <div class="scan" id="scan" hidden>
@@ -319,7 +322,6 @@ $('bioIg').href = web('/', 'bio');
 $('bioInsta').href = `https://instagram.com/${IG}`; $('bioInsta').textContent = '@' + IG;
 $('promoInsta').href = `https://instagram.com/${IG}`; $('promoInsta').textContent = 'Síguenos en Instagram @' + IG;
 $('promoSitio').href = web('/', 'tarjeta');
-$('promoEventos').href = web('/eventos', 'tarjeta');
 $('dWa').href = `https://wa.me/${C.whatsapp || ''}?text=${encodeURIComponent(`Hola No'j, vi la galería de ${C.evento || 'un evento'} y quiero cotizar cobertura para mi evento.`)}`;
 if (C.disponibleDesde) $('esperaTxt').textContent = `Estamos editando las fotos. Vuelve a este mismo link a partir del ${C.disponibleDesde} y encuéntrate con una selfie.`;
 const miniHTML = () => `<span class="mini"><span>${C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : (C.avatarTexto || '')}</span></span>`;
@@ -437,8 +439,15 @@ async function guardar(fs, texto) {
   }
   gracias();
 }
-const gracias = () => toast(`Si la subes, etiqueta a @${IG} ✦`, 3800);
+const CAPTION = `${C.evento || ''}${C.cliente ? ' · @' + (C.usuario || C.cliente) : ''} · Fotos por @${IG}`.trim();
+const gracias = () => toast(`Si la subes, etiqueta a @${IG}`, 3800);
+async function compartirIG(fs) {
+  try { await navigator.clipboard.writeText(CAPTION); toast('Texto copiado. Elige Instagram y pégalo al publicar.', 4200); }
+  catch (e) { toast('Elige Instagram para publicar tu foto.', 3600); }
+  await guardar(fs, CAPTION);
+}
 $('btnGuardarTodas').onclick = () => guardar(MIAS);
+$('btnCompartirMias').onclick = () => compartirIG(MIAS.slice(0, 10));
 async function compartirGaleria() {
   const d = { title: document.title, text: `Fotos de ${C.evento || 'el evento'} · encuéntrate con una selfie`, url: location.href.split('#')[0] };
   if (navigator.share) { try { await navigator.share(d); } catch (e) {} }
@@ -450,7 +459,8 @@ $('btnCompartir').onclick = $('btnShareTop').onclick = compartirGaleria;
 const ICO = {
   heart: '<svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.4-4.5-9.3-9C1.2 7.9 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.7 3.4 4.2 7-1.9 4.5-9.3 9-9.3 9z"/></svg>',
   send: '<svg class="i" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
-  down: '<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+  down: '<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  ig: '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>'
 };
 let feedCol = null;
 function post(f, k) {
@@ -463,6 +473,7 @@ function post(f, k) {
       <button class="corazon ${likes.has(f.f) ? 'on' : ''}" aria-label="Me gusta">${ICO.heart}</button>
       <button class="enviar" aria-label="Compartir">${ICO.send}</button>
       <span class="esp"></span>
+      <button class="compartir-ig" aria-label="Compartir en Instagram">${ICO.ig}Compartir</button>
       <button class="guardar" aria-label="Guardar foto">${ICO.down}Guardar</button>
     </div>
     <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="${web('/', 'publicacion')}" target="_blank" rel="noopener">nojstudio.mx</a></div>
@@ -475,6 +486,7 @@ function post(f, k) {
     const t = Date.now(); if (t - ultimo < 320) { toggle(true); const p = el.querySelector('.pop'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); } ultimo = t;
   });
   el.querySelector('.guardar').onclick = () => guardar([f]);
+  el.querySelector('.compartir-ig').onclick = () => compartirIG([f]);
   el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · Fotografía por No'j Studio · nojstudio.mx`);
   return el;
 }

@@ -1,6 +1,6 @@
 /* Configuración de la galería — edita solo este archivo para cada evento */
 window.GALERIA = {
-  evento: "Noche de Casino",                 // nombre grande en la portada
+  evento: "Casino Royal 1916",                 // nombre grande en la portada
   cliente: "Casa 1916",                      // aparece como "Casa 1916 × No'j Studio"
   usuario: "casa1916",                        // nombre de usuario arriba (estilo Instagram)
   avatarTexto: "1916",                       // texto del círculo si no hay logo
@@ -18,7 +18,7 @@ window.GALERIA = {
   sitio: "https://nojstudio.mx/",
 
   // Descargas
-  prefijoArchivo: "casa1916-noche-de-casino",
+  prefijoArchivo: "casino-royal-1916",
 
   // Reconocimiento facial (distancia: menor = más estricto)
   umbral: 0.45,          // "Tus fotos"
