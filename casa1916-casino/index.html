@@ -328,7 +328,7 @@ function toast(t, ms = 3600) { const e = $('toast'); e.textContent = t; e.classL
 /* ---------- Datos ---------- */
 fetch('data/fotos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { fotos: [] }).catch(() => ({ fotos: [] })).then(d => {
   FOTOS = (d.fotos || []).map((f, i) => ({ ...f, i }));
-  FOTOS.sort((a, b) => a.f.localeCompare(b.f, undefined, { numeric: true }));
+  // el orden lo define data/fotos.json (mezclado al indexar)
   $('sFotos').textContent = FOTOS.length;
   if (!FOTOS.length) { $('espera').hidden = false; ['btnSelfie', 'dSelfie', 'dSubir', 'avatar', 'tabTu'].forEach(id => $(id).disabled = true); $('btnSelfie').style.opacity = .4; return; }
   pintarTodas();
