@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* Medición anónima (Google Analytics 4). Se activa solo si config.js trae "ga". */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+function ev(n, p) { if (window.GA_ON) gtag('event', n, p || {}); }
+addEventListener('DOMContentLoaded', function () {
+  var id = (window.GALERIA || {}).ga;
+  if (!id) return;
+  window.GA_ON = true;
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', id, { anonymize_ip: true, evento_galeria: (window.GALERIA || {}).evento || '' });
+});
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
@@ -33,7 +50,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .fila{display:flex;align-items:center;gap:24px}
 .avatar{position:relative;width:90px;height:90px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--accent),var(--accent2),var(--accent),var(--accent2),var(--accent));flex:none}
 .av-in{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:#121212;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.av-in img{width:78%;height:78%;object-fit:contain}
+.av-in img{width:100%;height:100%;object-fit:cover}
+/* Casa 1916: look Instagram */
+.avatar{background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)!important}
+.b.pri,.av-plus,.badge{background:#0095f6!important;color:#fff!important}
+.d .c.on{background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)!important}
 .av-txt{font:700 21px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:var(--accent)}
 .av-plus{position:absolute;right:0;bottom:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);border:3px solid var(--bg);display:flex;align-items:center;justify-content:center}
 .av-plus svg{width:13px;height:13px;stroke-width:3}
@@ -93,7 +114,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 /* barra inferior */
 .barra{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:600px;z-index:25;padding:24px 12px calc(14px + var(--safe-b));background:linear-gradient(transparent,#000 40%);display:flex;gap:8px}
+.barra{display:flex;gap:8px}
 .barra .b{flex:1;height:46px;border-radius:10px;font-size:14px}
+.barra .b.ig{flex:0 0 42%;background:linear-gradient(95deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
 
 .promo{margin:28px 12px 0;padding:26px 20px;border:1px solid #262626;border-radius:18px;background:#0e0e0e;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .promo-mark{width:48px;height:48px;border-radius:13px;background:#6fbdaa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
@@ -131,7 +154,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .post-h{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .mini{width:34px;height:34px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--accent),var(--accent2),var(--accent));flex:none}
 .mini span{width:100%;height:100%;border-radius:50%;border:2px solid var(--bg);background:#121212;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;color:var(--accent);overflow:hidden}
-.mini img{width:78%;height:78%;object-fit:contain}
+.mini img{width:100%;height:100%;object-fit:cover}
 .post-h .n{display:flex;flex-direction:column;line-height:1.2}
 .post-h .n b{font-size:13.5px;font-weight:600}
 .post-h .n span{font-size:12px;color:#e0e0e0}
@@ -142,6 +165,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .acc .esp{flex:1}
 .acc .guardar{width:auto;height:34px;padding:0 14px;border-radius:8px;background:var(--btn);font-weight:600;font-size:13px;gap:6px;margin-right:6px}
 .acc .guardar svg{width:17px;height:17px;stroke-width:2.2}
+.acc .compartir-ig{width:auto;height:34px;padding:0 14px;border-radius:8px;background:linear-gradient(95deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff;font-weight:600;font-size:13px;gap:6px;margin-right:6px}
+.acc .compartir-ig svg{width:17px;height:17px;stroke-width:2.2}
 .corazon.on{color:#ff3040}
 .corazon.on svg{fill:#ff3040;stroke:#ff3040}
 .cap{padding:4px 12px 0;font-size:13.5px}
@@ -178,10 +203,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
         <span class="av-in" id="avIn"></span>
         <span class="av-plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       </button>
-      <div class="stats">
-        <span><b id="sFotos">0</b>fotos</span>
-        <span><b id="sRostros">—</b>rostros</span>
-        <span><b id="sTuyas">—</b>tuyas</span>
+      <div class="stats" hidden>
+        <span><b id="sFotos">0</b></span><span><b id="sRostros">—</b></span><span><b id="sTuyas">—</b></span>
       </div>
     </div>
     <div class="bio">
@@ -200,7 +223,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     <button class="d" id="dSelfie"><span class="c on"><span><svg class="i" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span></span>Selfie</button>
     <button class="d" id="dSubir"><span class="c"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span></span>Subir foto</button>
     <a class="d" id="dIg" target="_blank" rel="noopener"><span class="c"><span><svg class="i" viewBox="0 0 100 100" style="width:24px;height:24px"><g stroke="#f5f5f5" stroke-width="7" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g></svg></span></span>No'j Studio</a>
-    <a class="d" id="dWa" target="_blank" rel="noopener"><span class="c"><span><svg class="i" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 01-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1120.5 12z"/></svg></span></span>Cotiza</a>
     <button class="d" id="dPriv"><span class="c"><span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span></span>Privacidad</button>
   </div>
   <input type="file" id="inSelfie" accept="image/*" capture="user" hidden>
@@ -250,7 +272,6 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <p>Foto, video, dron y activaciones para eventos y marcas en Ciudad de México.</p>
       <div class="promo-b">
         <a class="b pri" id="promoSitio" target="_blank" rel="noopener">Conoce No'j Studio</a>
-        <a class="b" id="promoEventos" target="_blank" rel="noopener">Ver eventos</a>
       </div>
       <a class="promo-ig" id="promoInsta" target="_blank" rel="noopener">Síguenos en Instagram</a>
     </section>
@@ -261,7 +282,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
     </footer>
   </main>
 
-  <div class="barra" id="barra" hidden><button class="b pri" id="btnGuardarTodas"></button></div>
+  <div class="barra" id="barra" hidden><button class="b ig" id="btnCompartirMias">Compartir</button><button class="b pri" id="btnGuardarTodas"></button></div>
 </div>
 
 <div class="scan" id="scan" hidden>
@@ -301,7 +322,7 @@ $('usuario').textContent = USR;
 $('feedUser').textContent = USR;
 const avatarHTML = C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : `<span class="av-txt">${C.avatarTexto || (C.cliente || 'E').slice(0, 2).toUpperCase()}</span>`;
 $('avIn').innerHTML = avatarHTML;
-$('bioNombre').textContent = [C.cliente, C.evento].filter(Boolean).join(' · ');
+$('bioNombre').textContent = C.evento || C.cliente || '';
 $('bioFecha').textContent = [C.fecha, C.lugar].filter(Boolean).join(' · ');
 if (C.bio) $('bioTxt').textContent = C.bio;
 $('bioIg').textContent = 'nojstudio.mx';
@@ -315,8 +336,7 @@ $('bioIg').href = web('/', 'bio');
 $('bioInsta').href = `https://instagram.com/${IG}`; $('bioInsta').textContent = '@' + IG;
 $('promoInsta').href = `https://instagram.com/${IG}`; $('promoInsta').textContent = 'Síguenos en Instagram @' + IG;
 $('promoSitio').href = web('/', 'tarjeta');
-$('promoEventos').href = web('/eventos', 'tarjeta');
-$('dWa').href = `https://wa.me/${C.whatsapp || ''}?text=${encodeURIComponent(`Hola No'j, vi la galería de ${C.evento || 'un evento'} y quiero cotizar cobertura para mi evento.`)}`;
+[['lnkNoj','logo'],['dIg','destacada'],['pieNoj','pie'],['promoSitio','tarjeta'],['bioIg','bio'],['bioInsta','instagram'],['promoInsta','instagram']].forEach(function (p) { var e = $(p[0]); if (e) e.addEventListener('click', function () { ev('click_noj', { lugar: p[1] }); }); });
 if (C.disponibleDesde) $('esperaTxt').textContent = `Estamos editando las fotos. Vuelve a este mismo link a partir del ${C.disponibleDesde} y encuéntrate con una selfie.`;
 const miniHTML = () => `<span class="mini"><span>${C.logoCliente ? `<img src="${C.logoCliente}" alt="">` : (C.avatarTexto || '')}</span></span>`;
 
@@ -326,7 +346,7 @@ function toast(t, ms = 3600) { const e = $('toast'); e.textContent = t; e.classL
 /* ---------- Datos ---------- */
 fetch('data/fotos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { fotos: [] }).catch(() => ({ fotos: [] })).then(d => {
   FOTOS = (d.fotos || []).map((f, i) => ({ ...f, i }));
-  FOTOS.sort((a, b) => a.f.localeCompare(b.f, undefined, { numeric: true }));
+  // el orden lo define data/fotos.json (mezclado al indexar)
   $('sFotos').textContent = FOTOS.length;
   if (!FOTOS.length) { $('espera').hidden = false; ['btnSelfie', 'dSelfie', 'dSubir', 'avatar', 'tabTu'].forEach(id => $(id).disabled = true); $('btnSelfie').style.opacity = .4; return; }
   pintarTodas();
@@ -369,12 +389,13 @@ $('tabTu').onclick = () => verTab('tu');
 const selfie = () => $('inSelfie').click();
 ['btnSelfie', 'btnSelfie2', 'btnSelfie3', 'btnOtra', 'avatar', 'dSelfie'].forEach(id => $(id).onclick = selfie);
 $('dSubir').onclick = () => $('inSubir').click();
-$('dPriv').onclick = () => toast('Tu selfie se analiza en tu teléfono. No se sube ni se guarda en ningún lado.', 5000);
+$('dPriv').onclick = () => { ev('ver_privacidad'); toast('Tu selfie se analiza en tu teléfono: no se sube ni se guarda. Solo medimos de forma anónima cuánta gente usa la galería.', 6000); };
 $('inSelfie').onchange = e => buscar(e.target.files[0], e.target);
 $('inSubir').onchange = e => buscar(e.target.files[0], e.target);
 
 async function buscar(archivo, input) {
   if (!archivo) return; input.value = '';
+  ev('selfie_inicio');
   const sc = $('scan'); sc.hidden = false; document.body.style.overflow = 'hidden';
   $('scanImg').src = URL.createObjectURL(archivo);
   const txt = t => $('scanTxt').textContent = t;
@@ -412,6 +433,7 @@ function mostrar(mias, posibles) {
   mias.slice(0, 12).forEach(precargar);
   verTab('tu');
   window.scrollTo({ top: $('pTu').offsetTop - 110, behavior: 'smooth' });
+  ev(mias.length ? 'selfie_encontrado' : 'selfie_sin_resultado', { fotos: mias.length, posibles: pos.length });
   if (mias.length) toast(mias.length === 1 ? '¡Te encontramos en 1 foto!' : `¡Te encontramos en ${mias.length} fotos!`, 2600);
 }
 
@@ -421,21 +443,44 @@ function precargar(f) {
   if (!blobs.has(f.f)) blobs.set(f.f, fetch(url(f)).then(r => r.blob()).then(b => new File([b], nombre(f), { type: 'image/jpeg' })).catch(e => { blobs.delete(f.f); throw e; }));
   return blobs.get(f.f);
 }
+// Compartir: abre el menú del celular (Instagram, WhatsApp, Guardar imagen…)
 async function guardar(fs, texto) {
   const archivos = await Promise.all(fs.map(precargar));
   if (esMovil && navigator.canShare && navigator.canShare({ files: archivos })) {
     try { await navigator.share(texto ? { files: archivos, text: texto } : { files: archivos }); gracias(); return; }
-    catch (e) { if (e.name === 'AbortError') return; if (e.name === 'NotAllowedError') { toast('Listo: toca otra vez para guardar.'); return; } }
+    catch (e) { if (e.name === 'AbortError') return; if (e.name === 'NotAllowedError') { toast('Listo: toca otra vez para compartir.'); return; } }
   }
+  await bajar(archivos);
+}
+// Guardar: descarga directa, sin menú de compartir
+async function bajar(archivos) {
   for (const a of archivos) {
-    const l = document.createElement('a'); l.href = URL.createObjectURL(a); l.download = a.name;
-    document.body.append(l); l.click(); l.remove(); await new Promise(r => setTimeout(r, 350));
+    const u = URL.createObjectURL(a);
+    const l = document.createElement('a'); l.href = u; l.download = a.name; l.rel = 'noopener';
+    document.body.append(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 8000);
+    await new Promise(r => setTimeout(r, 450));
   }
   gracias();
 }
-const gracias = () => toast(`Si la subes, etiqueta a @${IG} ✦`, 3800);
-$('btnGuardarTodas').onclick = () => guardar(MIAS);
+async function descargar(fs) {
+  ev(fs.length > 1 ? 'descargar_todas' : 'descargar_foto', { fotos: fs.length });
+  toast(fs.length > 1 ? `Descargando ${fs.length} fotos…` : 'Descargando…', 2500);
+  await bajar(await Promise.all(fs.map(precargar)));
+}
+const CAPTION = `${C.evento || ''}${C.igCliente ? ' · @' + C.igCliente : ''} · Fotos por @${IG}`.trim();
+const gracias = () => toast(C.igCliente ? `Si la subes, etiqueta a @${C.igCliente} y a @${IG}` : `Si la subes, etiqueta a @${IG}`, 4200);
+async function compartirIG(fs) {
+  ev(fs.length > 1 ? 'compartir_varias' : 'compartir_foto', { fotos: fs.length });
+  const etq = C.igCliente ? `Etiqueta a @${C.igCliente}. ` : '';
+  try { await navigator.clipboard.writeText(CAPTION); toast(etq + 'Texto copiado: pégalo al publicar.', 4600); }
+  catch (e) { toast(etq + 'Elige Instagram para publicar tu foto.', 4000); }
+  await guardar(fs, CAPTION);
+}
+$('btnGuardarTodas').onclick = () => descargar(MIAS);
+$('btnCompartirMias').onclick = () => compartirIG(MIAS.slice(0, 10));
 async function compartirGaleria() {
+  ev('compartir_galeria');
   const d = { title: document.title, text: `Fotos de ${C.evento || 'el evento'} · encuéntrate con una selfie`, url: location.href.split('#')[0] };
   if (navigator.share) { try { await navigator.share(d); } catch (e) {} }
   else { try { await navigator.clipboard.writeText(d.url); toast('Link copiado'); } catch (e) { toast(d.url, 5000); } }
@@ -446,7 +491,8 @@ $('btnCompartir').onclick = $('btnShareTop').onclick = compartirGaleria;
 const ICO = {
   heart: '<svg class="i" viewBox="0 0 24 24"><path d="M12 20.5s-7.4-4.5-9.3-9C1.2 7.9 3.4 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.5 0 5.7 3.4 4.2 7-1.9 4.5-9.3 9-9.3 9z"/></svg>',
   send: '<svg class="i" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
-  down: '<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
+  down: '<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  ig: '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>'
 };
 let feedCol = null;
 function post(f, k) {
@@ -459,9 +505,10 @@ function post(f, k) {
       <button class="corazon ${likes.has(f.f) ? 'on' : ''}" aria-label="Me gusta">${ICO.heart}</button>
       <button class="enviar" aria-label="Compartir">${ICO.send}</button>
       <span class="esp"></span>
+      <button class="compartir-ig" aria-label="Compartir en Instagram">${ICO.ig}Compartir</button>
       <button class="guardar" aria-label="Guardar foto">${ICO.down}Guardar</button>
     </div>
-    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="${web('/', 'publicacion')}" target="_blank" rel="noopener">nojstudio.mx</a></div>
+    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="https://instagram.com/${C.igCliente || IG}" target="_blank" rel="noopener">@${C.igCliente || IG}</a></div>
     <div class="fecha">${C.fecha || ''}</div>`;
   const like = el.querySelector('.corazon');
   const toggle = (forzar) => { const on = forzar ?? !likes.has(f.f); on ? likes.add(f.f) : likes.delete(f.f); like.classList.toggle('on', on); };
@@ -470,7 +517,8 @@ function post(f, k) {
   el.querySelector('.post-img').addEventListener('click', () => {
     const t = Date.now(); if (t - ultimo < 320) { toggle(true); const p = el.querySelector('.pop'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); } ultimo = t;
   });
-  el.querySelector('.guardar').onclick = () => guardar([f]);
+  el.querySelector('.guardar').onclick = () => descargar([f]);
+  el.querySelector('.compartir-ig').onclick = () => compartirIG([f]);
   el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · Fotografía por No'j Studio · nojstudio.mx`);
   return el;
 }

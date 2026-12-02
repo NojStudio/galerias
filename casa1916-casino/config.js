@@ -14,6 +14,9 @@ window.GALERIA = {
 
   igCliente: "casa1916.clubamerica",       // Instagram del cliente (para etiquetar al compartir)
 
+  // Medición (opcional): ID de Google Analytics 4, p. ej. "G-4MHM2738Q3". Vacío = sin medición.
+  ga: "",
+
   // No'j
   instagram: "nojstudiomx",
   whatsapp: "525574582059",
